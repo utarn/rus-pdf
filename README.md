@@ -60,3 +60,5 @@ If your bug involves sensitive documents or confidential data, please redact per
 RUS PDF Editor is released under the [MIT License](LICENSE).
 
 Copyright © 2026 RusFere Tech Co., Ltd.
+
+<!-- claude-code smoke test -->
