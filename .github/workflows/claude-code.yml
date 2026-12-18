@@ -1,0 +1,40 @@
+name: Claude Code Issue Handler
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  issues: write
+  contents: write
+  pull-requests: write
+
+jobs:
+  process-issue:
+    runs-on: ubuntu-latest
+    # Only run if the issue has the claude-code label
+    if: contains(github.event.issue.labels.*.name, 'claude-code')
+    env:
+      # Custom Claude Code gateway (repo secrets, never inline values)
+      ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+      ANTHROPIC_AUTH_TOKEN: ${{ secrets.ANTHROPIC_AUTH_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Process issue with Claude Code
+        uses: utarn/claude-code-github-action@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          mode: 'issue'
+          use-bedrock: 'false'
+          model-id: ${{ vars.ANTHROPIC_MODEL || 'deepseek-flash-latest[1m]' }}
+          allowed-tools: 'Bash Read Edit Write Glob Grep'
+          issue-number: ${{ github.event.issue.number }}
+          issue-body: ${{ github.event.issue.body }}
+          issue-title: ${{ github.event.issue.title }}
+          base-branch: 'main'
