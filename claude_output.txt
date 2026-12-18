@@ -1,0 +1,3 @@
+---SUMMARY---
+Appended the smoke-test comment `<!-- claude-code smoke test -->` to the end of `README.md` (also normalized the file to end with a trailing newline). No other files were modified, and no deployment was performed because the issue did not request one.
+---END SUMMARY---
